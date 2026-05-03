@@ -1,0 +1,20 @@
+[Unit]
+Description=Claude Matrix listener — bridges Matrix messages to claude --print
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/claude-matrix-listener.env
+ExecStart=/usr/bin/python3 /opt/claude-matrix-listener/listener.py
+WorkingDirectory=/opt/claude-matrix-listener
+Restart=on-failure
+RestartSec=10
+User=root
+StandardOutput=append:/var/log/claude-matrix-listener.log
+StandardError=append:/var/log/claude-matrix-listener.log
+MemoryMax=4G
+TasksMax=300
+
+[Install]
+WantedBy=multi-user.target
